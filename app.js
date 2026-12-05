@@ -1,9 +1,9 @@
-/* =======================================================================
-   Verde e Saúde Natural — Front-End (HTML/CSS/JS puro)
-   Sprint 1: RF03 Catálogo | RF04 Carrinho | RF05 Pagamento | RF07 Entregador
+﻿/* =======================================================================
+   Verde e SaÃºde Natural â€” Front-End (HTML/CSS/JS puro)
+   Sprint 1: RF03 CatÃ¡logo | RF04 Carrinho | RF05 Pagamento | RF07 Entregador
    ======================================================================= */
 
-// ---------- Ícones dos produtos ----------
+// ---------- Ãcones dos produtos ----------
 const icones = {
   tomate: `<svg viewBox="0 0 40 40"><path d="M20 8c-1.5-2-3.5-3-3.5-3s.5 2.5 2 4" stroke="#3F6B44" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 8c1.5-2 3.5-3 3.5-3s-.5 2.5-2 4" stroke="#3F6B44" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="23" rx="13" ry="12" fill="#E4453B"/><ellipse cx="16" cy="19" rx="4" ry="3" fill="#F2685F" opacity="0.7"/></svg>`,
 
@@ -40,22 +40,22 @@ const imagensProdutos = {
   9: "imagens/produtos/cebola.jpg",
   10: "imagens/produtos/acerola.jpg"
 };
-const produtos = [
-  { id: 1, nome: "Tomate Orgânico", detalhe: "João Silva", preco: 8.00, unidade: "kg", icone: icones.tomate, categoria: "hortalicas" },
-  { id: 2, nome: "Alface Orgânica", detalhe: "Teresa Maria", preco: 4.50, unidade: "un", icone: icones.alface, categoria: "hortalicas" },
-  { id: 3, nome: "Cenoura Orgânica", detalhe: "Ana Souza", preco: 5.00, unidade: "kg", icone: icones.cenoura, categoria: "legumes" },
-  { id: 4, nome: "Banana Orgânica", detalhe: "Carlos Lima", preco: 6.50, unidade: "kg", icone: icones.banana, categoria: "frutas" },
-  { id: 5, nome: "Ovos Caipira", detalhe: "Sítio Boa Vida", preco: 18.00, unidade: "dz", icone: icones.ovos, categoria: "outros" },
-  { id: 6, nome: "Cheiro Verde", detalhe: "Teresa Maria", preco: 3.00, unidade: "maço", icone: icones.cheiroverde, categoria: "outros" },
-  { id: 7, nome: "Mel Puro", detalhe: "Sítio Boa Vida", preco: 22.00, unidade: "un", icone: icones.mel, categoria: "outros" },
-  { id: 8, nome: "Pimentão", detalhe: "Ana Souza", preco: 7.00, unidade: "kg", icone: icones.pimentao, categoria: "legumes" },
-  { id: 9, nome: "Cebola Roxa", detalhe: "João Silva", preco: 6.00, unidade: "kg", icone: icones.cebola, categoria: "legumes" },
+let produtos = [
+  { id: 1, nome: "Tomate OrgÃ¢nico", detalhe: "JoÃ£o Silva", preco: 8.00, unidade: "kg", icone: icones.tomate, categoria: "hortalicas" },
+  { id: 2, nome: "Alface OrgÃ¢nica", detalhe: "Teresa Maria", preco: 4.50, unidade: "un", icone: icones.alface, categoria: "hortalicas" },
+  { id: 3, nome: "Cenoura OrgÃ¢nica", detalhe: "Ana Souza", preco: 5.00, unidade: "kg", icone: icones.cenoura, categoria: "legumes" },
+  { id: 4, nome: "Banana OrgÃ¢nica", detalhe: "Carlos Lima", preco: 6.50, unidade: "kg", icone: icones.banana, categoria: "frutas" },
+  { id: 5, nome: "Ovos Caipira", detalhe: "SÃ­tio Boa Vida", preco: 18.00, unidade: "dz", icone: icones.ovos, categoria: "outros" },
+  { id: 6, nome: "Cheiro Verde", detalhe: "Teresa Maria", preco: 3.00, unidade: "maÃ§o", icone: icones.cheiroverde, categoria: "outros" },
+  { id: 7, nome: "Mel Puro", detalhe: "SÃ­tio Boa Vida", preco: 22.00, unidade: "un", icone: icones.mel, categoria: "outros" },
+  { id: 8, nome: "PimentÃ£o", detalhe: "Ana Souza", preco: 7.00, unidade: "kg", icone: icones.pimentao, categoria: "legumes" },
+  { id: 9, nome: "Cebola Roxa", detalhe: "JoÃ£o Silva", preco: 6.00, unidade: "kg", icone: icones.cebola, categoria: "legumes" },
   { id: 10, nome: "Acerola", detalhe: "Carlos Lima", preco: 9.50, unidade: "kg", icone: icones.acerola, categoria: "frutas" }
 ];
 
 const categorias = [
   { id: "todos", nome: "Todos" },
-  { id: "hortalicas", nome: "Hortaliças" },
+  { id: "hortalicas", nome: "HortaliÃ§as" },
   { id: "legumes", nome: "Legumes" },
   { id: "frutas", nome: "Frutas" },
   { id: "outros", nome: "Outros" }
@@ -69,7 +69,7 @@ const TAXA_ENTREGA = 5.00;
 
 
 // ======================================================
-// NAVEGAÇÃO PROTEGIDA
+// NAVEGAÃ‡ÃƒO PROTEGIDA
 // ======================================================
 
 function irPara(idTela) {
@@ -78,7 +78,7 @@ function irPara(idTela) {
     idTela = "tela-acesso-entregador";
   }
 
-  // Telas que só podem ser acessadas depois do cadastro/login
+  // Telas que sÃ³ podem ser acessadas depois do cadastro/login
   const telasProtegidas = [
     "tela-catalogo",
     "tela-carrinho",
@@ -89,7 +89,7 @@ function irPara(idTela) {
   // Se tentar entrar sem estar logado
   if (telasProtegidas.includes(idTela) && !usuarioLogado) {
 
-    alert("Você precisa criar uma conta ou entrar antes de acessar os produtos.");
+    alert("VocÃª precisa criar uma conta ou entrar antes de acessar os produtos.");
 
     // Envia para a tela de cadastro
     document.querySelectorAll(".tela").forEach(t => {
@@ -121,9 +121,9 @@ function irPara(idTela) {
 
   window.scrollTo(0, 0);
 
-  // Atualizações específicas de cada tela
+  // AtualizaÃ§Ãµes especÃ­ficas de cada tela
   if (idTela === "tela-catalogo") {
-    renderizarCatalogo();
+    carregarProdutos();
   }
 
   if (idTela === "tela-carrinho") {
@@ -164,7 +164,7 @@ async function fazerLogin() {
     const cliente = clientes.find(c => c.email && c.email.toLowerCase() === email.toLowerCase());
 
     if (!cliente) {
-      erro.textContent = "E-mail não cadastrado.";
+      erro.textContent = "E-mail nÃ£o cadastrado.";
       return;
     }
 
@@ -180,7 +180,7 @@ async function fazerLogin() {
     irPara("tela-catalogo");
   } catch (e) {
     console.error(e);
-    erro.textContent = "Não foi possível verificar o cadastro. Verifique se a API está ligada.";
+    erro.textContent = "NÃ£o foi possÃ­vel verificar o cadastro. Verifique se a API estÃ¡ ligada.";
   }
 }
 
@@ -198,14 +198,14 @@ async function fazerCadastro() {
   const erro = document.getElementById("cadastro-erro");
 
   if (!nome || !email || !telefone || !endereco || !senha) {
-    erro.textContent = "Todos os campos são obrigatórios.";
+    erro.textContent = "Todos os campos sÃ£o obrigatÃ³rios.";
     return;
   }
 
   const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!formatoEmail.test(email)) {
-    erro.textContent = "Digite um e-mail válido."; 
+    erro.textContent = "Digite um e-mail vÃ¡lido."; 
     return;
   }
 
@@ -221,7 +221,7 @@ async function fazerCadastro() {
     });
 
     if (!resposta.ok) {
-      throw new Error("A API não conseguiu salvar o cadastro.");
+      throw new Error("A API nÃ£o conseguiu salvar o cadastro.");
     }
 
     const cliente = await resposta.json();
@@ -239,7 +239,7 @@ async function fazerCadastro() {
     irPara("tela-catalogo");
 
   } catch (e) {
-    erro.textContent = "Não foi possível salvar o cadastro. Verifique se a API está ligada e tente novamente.";
+    erro.textContent = "NÃ£o foi possÃ­vel salvar o cadastro. Verifique se a API estÃ¡ ligada e tente novamente.";
   }
 }
 
@@ -251,7 +251,7 @@ async function fazerCadastro() {
 function filtrarCategoria(idCategoria) {
 
   if (!usuarioLogado) {
-    alert("Faça seu cadastro ou login para acessar os produtos.");
+    alert("FaÃ§a seu cadastro ou login para acessar os produtos.");
     irPara("tela-cadastro");
     return;
   }
@@ -279,15 +279,15 @@ function renderizarCategoriasSidebar() {
 
 
 // ======================================================
-// CATÁLOGO PROTEGIDO
+// CATÃLOGO PROTEGIDO
 // ======================================================
 
 function renderizarCatalogo() {
 
-  // Segurança extra
+  // SeguranÃ§a extra
   if (!usuarioLogado) {
 
-    alert("Você precisa criar uma conta ou entrar para acessar o catálogo.");
+    alert("VocÃª precisa criar uma conta ou entrar para acessar o catÃ¡logo.");
 
     document.querySelectorAll(".tela").forEach(t => {
       t.classList.remove("ativa");
@@ -386,7 +386,7 @@ function adicionarAoCarrinho(idProduto) {
 
   if (!usuarioLogado) {
 
-    alert("Faça seu cadastro ou login antes de adicionar produtos.");
+    alert("FaÃ§a seu cadastro ou login antes de adicionar produtos.");
 
     irPara("tela-cadastro");
 
@@ -403,7 +403,7 @@ function adicionarAoCarrinho(idProduto) {
 function alterarQuantidade(idProduto, delta) {
 
   if (!usuarioLogado) {
-    alert("Faça seu cadastro ou login para acessar o carrinho.");
+    alert("FaÃ§a seu cadastro ou login para acessar o carrinho.");
     irPara("tela-cadastro");
     return;
   }
@@ -439,7 +439,7 @@ function atualizarBadgeCarrinho() {
 
 
 // ======================================================
-// CÁLCULOS
+// CÃLCULOS
 // ======================================================
 
 function calcularSubtotal() {
@@ -489,8 +489,8 @@ function renderizarCarrinho() {
 
     lista.innerHTML = `
       <p class="carrinho-vazio">
-        Seu carrinho está vazio.<br>
-        Volte ao catálogo e adicione produtos! 🥬
+        Seu carrinho estÃ¡ vazio.<br>
+        Volte ao catÃ¡logo e adicione produtos! ðŸ¥¬
       </p>
     `;
 
@@ -527,7 +527,7 @@ function renderizarCarrinho() {
           <button
             onclick="alterarQuantidade(${produto.id}, -1)"
             aria-label="Diminuir">
-            −
+            âˆ’
           </button>
 
           <span>${qtd}</span>
@@ -582,7 +582,7 @@ function irParaPagamento() {
 
   if (!usuarioLogado) {
 
-    alert("Faça seu cadastro ou login antes de continuar.");
+    alert("FaÃ§a seu cadastro ou login antes de continuar.");
 
     irPara("tela-cadastro");
 
@@ -698,8 +698,8 @@ let entregas = [
   {
     id: 2,
     pedido: "#0039",
-    cliente: "José Ferreira",
-    endereco: "Av. Piauí, 55 - São José",
+    cliente: "JosÃ© Ferreira",
+    endereco: "Av. PiauÃ­, 55 - SÃ£o JosÃ©",
     itens: 2,
     total: 18.00,
     status: "a_caminho"
@@ -756,7 +756,7 @@ const filtrosEntrega = [
 
   {
     id: "entregue",
-    nome: "Concluídas"
+    nome: "ConcluÃ­das"
   }
 ];
 
@@ -836,7 +836,7 @@ async function cadastrarEntregador(event) {
     });
     const resultado = await resposta.json();
     if (!resposta.ok) {
-      throw new Error(resultado.message || resultado.mensagem || "Não foi possível realizar o cadastro.");
+      throw new Error(resultado.message || resultado.mensagem || "NÃ£o foi possÃ­vel realizar o cadastro.");
     }
     entregadorLogado = resultado;
     alert("Cadastro realizado com sucesso!");
@@ -861,13 +861,13 @@ async function fazerLoginEntregador(event) {
     });
     const resultado = await resposta.json();
     if (!resposta.ok) {
-      throw new Error(resultado.message || resultado.mensagem || "E-mail ou senha inválidos.");
+      throw new Error(resultado.message || resultado.mensagem || "E-mail ou senha invÃ¡lidos.");
     }
     entregadorLogado = resultado;
     alert("Login realizado com sucesso!");
     irPara("tela-entregador");
   } catch (erroLogin) {
-    erro.textContent = erroLogin.message || "Não foi possível entrar.";
+    erro.textContent = erroLogin.message || "NÃ£o foi possÃ­vel entrar.";
   }
 }
 
@@ -898,7 +898,7 @@ function renderizarEntregas() {
         ${
           filtroEntregaAtivo === "ativas"
             ? "pendente"
-            : "concluída"
+            : "concluÃ­da"
         }
         no momento.
       </p>
@@ -921,7 +921,7 @@ function renderizarEntregas() {
             </div>
 
             <div class="entrega-cliente">
-              ${e.cliente} · ${e.itens} itens
+              ${e.cliente} Â· ${e.itens} itens
             </div>
 
           </div>
@@ -966,7 +966,7 @@ function renderizarEntregas() {
 
               : `
                 <span class="produto-detalhe">
-                  ✔ Concluída
+                  âœ” ConcluÃ­da
                 </span>
               `
           }
@@ -980,7 +980,7 @@ function renderizarEntregas() {
 
 
 // ======================================================
-// AVANÇAR STATUS DA ENTREGA
+// AVANÃ‡AR STATUS DA ENTREGA
 // ======================================================
 
 function avancarStatusEntrega(id) {
@@ -1032,7 +1032,7 @@ async function fazerCadastroProdutor() {
   const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!formatoEmail.test(email)) {
-    erro.textContent = "Digite um e-mail válido."; 
+    erro.textContent = "Digite um e-mail vÃ¡lido."; 
     return;
   }
 
@@ -1059,5 +1059,53 @@ async function fazerCadastroProdutor() {
     erro.textContent = e.message || "Erro ao conectar com a API.";
   }
 }
+
+
+
+
+// ---------- Carregar produtos da API ----------
+async function carregarProdutos() {
+  try {
+    const resposta = await fetch("http://localhost:8081/api/produtos");
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível carregar os produtos.");
+    }
+
+    const dados = await resposta.json();
+
+    produtos = dados.map(p => ({
+      id: p.id,
+      nome: p.nome,
+      detalhe: p.produtor,
+      preco: Number(p.preco),
+      unidade: p.unidade,
+      icone: icones[
+        ({
+          1: "tomate",
+          2: "alface",
+          3: "cenoura",
+          4: "banana",
+          5: "ovos",
+          6: "cheiroverde",
+          7: "mel",
+          8: "pimentao",
+          9: "cebola",
+          10: "acerola"
+        })[p.id]
+      ] || "",
+      categoria: p.categoria
+    }));
+
+    renderizarCatalogo();
+
+  } catch (erro) {
+    console.error("Erro ao carregar produtos:", erro);
+    alert("Não foi possível carregar os produtos. Verifique se a API está ligada.");
+  }
+}
+
+
+
 
 
