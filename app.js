@@ -157,7 +157,7 @@ async function fazerLogin() {
   erro.textContent = "Verificando cadastro...";
 
   try {
-    const resposta = await fetch("http://localhost:8081/api/clientes");
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/clientes");
     if (!resposta.ok) throw new Error("Falha ao consultar clientes.");
 
     const clientes = await resposta.json();
@@ -212,7 +212,7 @@ async function fazerCadastro() {
   erro.textContent = "Salvando cadastro...";
 
   try {
-    const resposta = await fetch("http://localhost:8081/api/clientes", {
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/clientes", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -645,7 +645,7 @@ async function confirmarPagamento() {
   erro.textContent = "Registrando pedido...";
 
   try {
-    const rPedido = await fetch("http://localhost:8081/api/pedidos", {
+    const rPedido = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/pedidos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: "Recebido", cliente: { id: usuarioLogado.id } })
@@ -654,7 +654,7 @@ async function confirmarPagamento() {
 
     const pedido = await rPedido.json();
 
-    const rPagamento = await fetch("http://localhost:8081/api/pagamentos", {
+    const rPagamento = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/pagamentos", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -829,7 +829,7 @@ async function cadastrarEntregador(event) {
     senha: document.getElementById("ent-cad-senha").value
   };
   try {
-    const resposta = await fetch("http://localhost:8081/api/entregadores", {
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/entregadores", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(dados)
@@ -854,7 +854,7 @@ async function fazerLoginEntregador(event) {
     senha: document.getElementById("ent-login-senha").value
   };
   try {
-    const resposta = await fetch("http://localhost:8081/api/entregadores/login", {
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/entregadores/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(dados)
@@ -1042,7 +1042,7 @@ async function fazerCadastroProdutor() {
   }
 
   try {
-    const resposta = await fetch("http://localhost:8081/api/produtores", {
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/produtores", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ nome, email, telefone, propriedade, endereco, produtos, senha })
@@ -1066,7 +1066,7 @@ async function fazerCadastroProdutor() {
 // ---------- Carregar produtos da API ----------
 async function carregarProdutos() {
   try {
-    const resposta = await fetch("http://localhost:8081/api/produtos");
+    const resposta = await fetch("https://verde-saude-natural-etapa-final-api.onrender.com/api/produtos");
 
     if (!resposta.ok) {
       throw new Error("Não foi possível carregar os produtos.");
@@ -1104,6 +1104,7 @@ async function carregarProdutos() {
     alert("Não foi possível carregar os produtos. Verifique se a API está ligada.");
   }
 }
+
 
 
 
